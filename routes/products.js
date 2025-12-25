@@ -30,8 +30,8 @@ router.get("/:id", async function (req, res, next) {
   }
 });
 
-/*create produch */
-router.post("/",verifyToken, isAdmin, async function (req, res, next) {
+/*create product */
+router.post("/create-product",verifyToken, isAdmin, async function (req, res, next) {
   let { productId, productName, description, price, stock } = req.body;
   try {
     let Product = new productSchema({
@@ -45,11 +45,6 @@ router.post("/",verifyToken, isAdmin, async function (req, res, next) {
     await Product.save();
     res.status(201).send(Product);
   } catch (err) {
-    if (err.code === 11000) {
-      return res.status(400).json({
-        message: "รหัสสินค้านี้ (productId) มีอยู่ในระบบแล้ว กรุณาใช้รหัสอื่น",
-      });
-    }
     res.status(500).json({ error: err.message });
   }
 });
